@@ -169,7 +169,8 @@
                             <img
                                 src="assets/Profile-dwi.jpg"
                                 alt="Foto Profil Dwi Wanti Kurnia Sari"
-                                onclick="openLightbox('assets/Profile-dwi.jpg', 'Foto Profil — Dwi Wanti Kurnia Sari')"
+                                onclick="openLightbox(this.src, 'Foto Profil — Dwi Wanti Kurnia Sari')"
+                                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='assets/Profile-dwi.jpeg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='assets/Profile-dwi.png';}"
                                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-top border border-slate-200 dark:border-slate-700 shadow-md shrink-0 cursor-pointer hover:scale-105 transition-transform"
                             >
                             <div>
