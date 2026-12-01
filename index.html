@@ -167,10 +167,11 @@
                     <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none space-y-6">
                         <div class="flex items-center gap-4">
                             <img
-                                src="assets/Profile-dwi.jpg"
+                                id="profile-avatar"
+                                src="assets/Profile-dwi.jpeg"
                                 alt="Foto Profil Dwi Wanti Kurnia Sari"
                                 onclick="openLightbox(this.src, 'Foto Profil — Dwi Wanti Kurnia Sari')"
-                                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='assets/Profile-dwi.jpeg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='assets/Profile-dwi.png';}"
+                                onerror="fallbackProfileImage(this)"
                                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-top border border-slate-200 dark:border-slate-700 shadow-md shrink-0 cursor-pointer hover:scale-105 transition-transform"
                             >
                             <div>
@@ -954,6 +955,24 @@
     </div>
 
     <script>
+        // Fallback otomatis foto profil jika berbeda huruf besar/kecil atau ekstensi di GitHub Pages
+        function fallbackProfileImage(imgEl) {
+            const candidates = [
+                'assets/Profile-dwi.jpg',
+                'assets/profile-dwi.jpeg',
+                'assets/profile-dwi.jpg',
+                'assets/Profile-dwi.png',
+                'assets/profile-dwi.png'
+            ];
+            const step = parseInt(imgEl.dataset.step || '0', 10);
+            if (step < candidates.length) {
+                imgEl.dataset.step = String(step + 1);
+                imgEl.src = candidates[step];
+            } else {
+                imgEl.onerror = null;
+            }
+        }
+
         // Toggle Dark Mode
         const themeToggle = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
